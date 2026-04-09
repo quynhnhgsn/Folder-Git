@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"C:\\\\Users\\\\LAP60824-Local\\\\.claude\\\\skills\\\\psd-cleaner\\\\scripts\")",
+      "Bash(mkdir -p \"C:\\\\Users\\\\LAP60824-Local\\\\.claude\\\\skills\\\\psd-cleaner\\\\references\")",
+      "Bash(python create_test_psd.py test_sample.psd)",
+      "Bash(python psd_cleaner.py analyze test_sample.psd)",
+      "Bash(python psd_cleaner.py clean test_sample.psd)",
+      "Bash(python psd_cleaner_standalone.py test_sample.psd)",
+      "Bash(python create_heavy_test.py \"$HOME/Desktop/test_heavy.psd\")",
+      "Bash(python psd_cleaner.py analyze \"$HOME/Desktop/test_heavy.psd\")",
+      "Bash(python psd_cleaner.py clean \"$HOME/Desktop/test_heavy.psd\")",
+      "Bash(python create_realistic_test.py \"$HOME/Desktop/test_realistic_4K.psd\")",
+      "Bash(python psd_cleaner.py analyze \"$HOME/Desktop/test_realistic_4K.psd\")",
+      "Bash(python psd_cleaner.py clean \"$HOME/Desktop/test_realistic_4K.psd\")",
+      "Bash(wc -l \"C:\\\\Users\\\\LAP60824-Local\\\\Vân Vân\\\\PSD-Cleaner\\\\scripts\"/*.py)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx vite:*)",
+      "Bash(npm run:*)",
+      "Bash(start http://localhost:5173)",
+      "Bash(start http://localhost:5174)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(netstat -ano)",
+      "Bash(findstr \"LISTENING\")",
+      "Bash(findstr \"517\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5174/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173/)",
+      "Bash(curl -s http://localhost:5174/)",
+      "Bash(curl -s http://localhost:5174/projects/new)",
+      "Bash(curl -s http://localhost:3001/api/health -X POST -H \"Content-Type: application/json\" -d '{}')",
+      "Bash(npx tsx:*)",
+      "Bash(powershell -Command \"Compress-Archive -Path ''art-director-review\\\\*'' -DestinationPath ''art-director-review.zip'' -Force -CompressionLevel Optimal\")",
+      "Bash(powershell -Command \"Get-ChildItem ''''art-director-review'''' -Recurse -Directory -Name | Where-Object { $_like ''''*node_modules*'''' }\")",
+      "Bash(ls -d C:UsersLAP60824-LocalVân Vânart-director-review/**/node_modules)",
+      "Bash(tar -cf art-director-review.zip --exclude='node_modules' --exclude='.env' -a \"art-director-review\")",
+      "Bash(7z a:*)",
+      "Bash(zip -r \"art-director-review-clean.zip\" \"art-director-review\" -x \"art-director-review/frontend/node_modules/*\" \"art-director-review/server/node_modules/*\" \"art-director-review/backend/node_modules/*\" \"art-director-review/server/.env\")",
+      "Bash(powershell -Command \":*)"
+    ]
+  }
+}

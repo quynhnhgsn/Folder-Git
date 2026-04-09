@@ -1,0 +1,118 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ARTIST
+  LEAD
+  VIEWER
+}
+
+enum ArtworkStatus {
+  PENDING
+  REVIEWED
+  APPROVED
+  REVISION_NEEDED
+  REJECTED
+}
+
+enum Verdict {
+  APPROVED
+  REVISION_NEEDED
+  REJECTED
+}
+
+model User {
+  id        String    @id @default(uuid())
+  email     String    @unique
+  name      String
+  password  String
+  role      Role      @default(ARTIST)
+  avatar    String?
+  createdAt DateTime  @default(now())
+
+  artworks  Artwork[]
+  comments  Comment[]
+}
+
+model Project {
+  id          String           @id @default(uuid())
+  name        String
+  description String?
+  createdAt   DateTime         @default(now())
+
+  styleGuideImages StyleGuideImage[]
+  assetCategories  AssetCategory[]
+  artworks         Artwork[]
+}
+
+model StyleGuideImage {
+  id          String   @id @default(uuid())
+  projectId   String
+  category    String
+  imageUrl    String
+  publicId    String
+  description String?
+  createdAt   DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model AssetCategory {
+  id          String   @id @default(uuid())
+  projectId   String
+  name        String
+  description String?
+
+  project  Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  artworks Artwork[]
+}
+
+model Artwork {
+  id          String        @id @default(uuid())
+  title       String
+  description String?
+  artistId    String
+  projectId   String
+  categoryId  String?
+  imageUrl    String
+  publicId    String
+  status      ArtworkStatus @default(PENDING)
+  createdAt   DateTime      @default(now())
+
+  artist   User           @relation(fields: [artistId], references: [id])
+  project  Project        @relation(fields: [projectId], references: [id])
+  category AssetCategory? @relation(fields: [categoryId], references: [id])
+  reviews  Review[]
+  comments Comment[]
+}
+
+model Review {
+  id           String   @id @default(uuid())
+  artworkId    String
+  overallScore Float
+  verdict      Verdict
+  categories   Json
+  strengths    Json
+  issues       Json
+  suggestions  Json
+  createdAt    DateTime @default(now())
+
+  artwork Artwork @relation(fields: [artworkId], references: [id], onDelete: Cascade)
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  artworkId String
+  userId    String
+  content   String
+  createdAt DateTime @default(now())
+
+  artwork Artwork @relation(fields: [artworkId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id])
+}
